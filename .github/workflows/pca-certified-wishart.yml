@@ -31,7 +31,7 @@ jobs:
             ref: 09737c2ac6aec6c6ec0ddc7938891903bb34af30
             tests: python/test/extras/test_pca_numpy.py
           - name: Regression
-            ref: a4af706c122f564b52fab14e01df77bfe1183baf
+            ref: f047bdc467c4262ba0e7e1c5b8045850818fcb41
             tests: python/test/extras/test_linear_regression_adassp.py python/test/extras/test_np_regression_moments.py
           - name: Combined certified estimators
             ref: 541dd0ce90187447a1a0bb787f17beafccbecab7
@@ -50,7 +50,7 @@ jobs:
         if: matrix.candidate.name == 'Combined certified estimators'
         env:
           PCA_REF: 09737c2ac6aec6c6ec0ddc7938891903bb34af30
-          REGRESSION_REF: a4af706c122f564b52fab14e01df77bfe1183baf
+          REGRESSION_REF: f047bdc467c4262ba0e7e1c5b8045850818fcb41
         run: |
           git fetch --depth=2 origin "$PCA_REF" "$REGRESSION_REF"
           git -c user.name=CI -c user.email=ci@example.invalid merge --no-edit "$PCA_REF"
