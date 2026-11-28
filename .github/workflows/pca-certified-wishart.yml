@@ -22,20 +22,20 @@ jobs:
             ref: ee98ccf63ba63d48714a0ab75b85c0062f60b543
             tests: python/test/extras/test_ext_domains_numpy.py python/test/extras/test_xTx_numpy.py
           - name: Wishart mechanism
-            ref: cb635d4b5797c1bb1e70d32e9f9243d67d149c0a
+            ref: 541dd0ce90187447a1a0bb787f17beafccbecab7
             tests: python/test/extras/test_np_wishart.py
           - name: Shared SSCP
-            ref: 90145ec16a601f484f07b8030e92c8939316440a
+            ref: d33906275a0e122ebf8208d5cd175e421c0632df
             tests: python/test/extras/test_np_wishart.py python/test/extras/test_np_joint_moments.py python/test/extras/test_np_pca_moments.py python/test/extras/test_count_numpy.py python/test/extras/test_xTx_numpy.py python/test/extras/test_svec_numpy.py python/test/extras/test_sklearn_estimator.py
           - name: PCA
-            ref: 2eb64a67745cada5995c9da5e202283c1fa904f5
-            tests: python/test/extras/test_pca_numpy.py python/test/extras/test_gaussian_pca.py
+            ref: 09737c2ac6aec6c6ec0ddc7938891903bb34af30
+            tests: python/test/extras/test_pca_numpy.py
           - name: Regression
-            ref: 43eec9e94628701014c3e7c5585fe8a0290ed08a
-            tests: python/test/extras/test_linear_regression_adassp.py
+            ref: a4af706c122f564b52fab14e01df77bfe1183baf
+            tests: python/test/extras/test_linear_regression_adassp.py python/test/extras/test_np_regression_moments.py
           - name: Combined certified estimators
-            ref: cb635d4b5797c1bb1e70d32e9f9243d67d149c0a
-            tests: python/test/extras/test_np_pca_moments.py python/test/extras/test_pca_numpy.py python/test/extras/test_gaussian_pca.py python/test/extras/test_linear_regression_adassp.py
+            ref: 541dd0ce90187447a1a0bb787f17beafccbecab7
+            tests: python/test/extras/test_np_pca_moments.py python/test/extras/test_pca_numpy.py python/test/extras/test_linear_regression_adassp.py python/test/extras/test_np_regression_moments.py
     env:
       OPENDP_LIB_DIR: ${{ github.workspace }}/rust/target/release
       OPENDP_TEST_RELEASE: '1'
@@ -49,8 +49,8 @@ jobs:
       - name: Merge sibling estimator branches for integration testing
         if: matrix.candidate.name == 'Combined certified estimators'
         env:
-          PCA_REF: 2eb64a67745cada5995c9da5e202283c1fa904f5
-          REGRESSION_REF: 43eec9e94628701014c3e7c5585fe8a0290ed08a
+          PCA_REF: 09737c2ac6aec6c6ec0ddc7938891903bb34af30
+          REGRESSION_REF: a4af706c122f564b52fab14e01df77bfe1183baf
         run: |
           git fetch --depth=2 origin "$PCA_REF" "$REGRESSION_REF"
           git -c user.name=CI -c user.email=ci@example.invalid merge --no-edit "$PCA_REF"
