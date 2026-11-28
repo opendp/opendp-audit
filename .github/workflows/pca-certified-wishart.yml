@@ -22,19 +22,19 @@ jobs:
             ref: ee98ccf63ba63d48714a0ab75b85c0062f60b543
             tests: python/test/extras/test_ext_domains_numpy.py python/test/extras/test_xTx_numpy.py
           - name: Wishart mechanism
-            ref: d8f6bef7670e92cc4cc3723a4213f0ad13877f08
+            ref: cb635d4b5797c1bb1e70d32e9f9243d67d149c0a
             tests: python/test/extras/test_np_wishart.py
           - name: Shared SSCP
-            ref: f083978ed2702ddf9ee668ce7a0753df521a57c3
+            ref: 90145ec16a601f484f07b8030e92c8939316440a
             tests: python/test/extras/test_np_wishart.py python/test/extras/test_np_joint_moments.py python/test/extras/test_np_pca_moments.py python/test/extras/test_count_numpy.py python/test/extras/test_xTx_numpy.py python/test/extras/test_svec_numpy.py python/test/extras/test_sklearn_estimator.py
           - name: PCA
-            ref: 7c1a24425dec9d31e05a915dd200d0e69258ee40
+            ref: 2eb64a67745cada5995c9da5e202283c1fa904f5
             tests: python/test/extras/test_pca_numpy.py python/test/extras/test_gaussian_pca.py
           - name: Regression
-            ref: ad69e157f92591bdf273c8cdec0441ab668479b1
+            ref: 43eec9e94628701014c3e7c5585fe8a0290ed08a
             tests: python/test/extras/test_linear_regression_adassp.py
           - name: Combined certified estimators
-            ref: d8f6bef7670e92cc4cc3723a4213f0ad13877f08
+            ref: cb635d4b5797c1bb1e70d32e9f9243d67d149c0a
             tests: python/test/extras/test_np_pca_moments.py python/test/extras/test_pca_numpy.py python/test/extras/test_gaussian_pca.py python/test/extras/test_linear_regression_adassp.py
     env:
       OPENDP_LIB_DIR: ${{ github.workspace }}/rust/target/release
@@ -49,8 +49,8 @@ jobs:
       - name: Merge sibling estimator branches for integration testing
         if: matrix.candidate.name == 'Combined certified estimators'
         env:
-          PCA_REF: 7c1a24425dec9d31e05a915dd200d0e69258ee40
-          REGRESSION_REF: ad69e157f92591bdf273c8cdec0441ab668479b1
+          PCA_REF: 2eb64a67745cada5995c9da5e202283c1fa904f5
+          REGRESSION_REF: 43eec9e94628701014c3e7c5585fe8a0290ed08a
         run: |
           git fetch --depth=2 origin "$PCA_REF" "$REGRESSION_REF"
           git -c user.name=CI -c user.email=ci@example.invalid merge --no-edit "$PCA_REF"
